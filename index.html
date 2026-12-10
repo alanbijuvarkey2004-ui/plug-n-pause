@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>chargeMod — Fast Charging Meets Total Relaxation</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- OpenStreetMap display library (Leaflet) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+    <!-- Intro curtain + scroll progress bar -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <img src="assets/images/logo%20plug%20n%20pause.png" alt="" class="intro-logo" />
+    <span class="intro-bar"><span></span></span>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="logo" aria-label="chargeMod Home">
+        <img src="assets/images/logo%20plug%20n%20pause.png" alt="chargeMod" class="logo-img" />
+      </a>
+
+            <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <a href="#charging">Charging</a>
+        <a href="#pod">Plug n Pause Pod</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#rates">Rates</a>
+        <a href="#video-tour">Video Tour</a>
+        <a href="#location">Location</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#location" class="btn-pill btn-forest">
+          <span>Find Station</span>
+          <span class="arrow-icon" aria-hidden="true">→</span>
+        </a>
+        <button
+          type="button"
+          class="hamburger"
+          id="hamburgerBtn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero & Banner Section -->
+    <section class="hero">
+      <div class="container">
+        <p class="hero-kicker">THE BETTER WAY TO RECHARGE</p>
+
+        <div class="hero-top-row">
+          <h1 class="hero-heading">
+            Fast Charging Meets<br />
+            Total Relaxation.
+          </h1>
+
+          <div class="hero-side">
+            <p class="hero-description">
+              Because the best journeys aren’t measured in miles, but in the moments you take to recharge.
+            </p>
+
+            <div class="hero-buttons">
+              <a href="#location" class="btn-pill btn-forest">
+                <span>Explore Station</span>
+                <span class="arrow-diag" aria-hidden="true">↗</span>
+              </a>
+              <a href="#video-tour" class="btn-pill btn-light">
+                <span>Watch Video Tour</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Image Card -->
+        <div class="hero-banner">
+          <img
+            src="assets/images/charging_station.jpeg"
+            alt="Silver EV charging next to a warm wooden Plug n Pause lounge surrounded by greenery"
+            class="hero-banner-img"
+          />
+
+          <div class="hero-banner-scrim"></div>
+        </div>
+
+        <!-- Below-Banner Strip -->
+        <div class="hero-bottom-meta">
+          <span class="meta-left">FAST CHARGING</span>
+          <span class="meta-right">A little pause. A lot of possibility.</span>
+        </div>
+      </div>
+    </section>
+
+           <!-- Partners & Brands -->
+    <section class="brands-section" id="partners" aria-label="EV brands compatible with the station">
+      <div class="container">
+        <p class="brands-label">CHARGE ANY EV · COMPATIBLE WITH ALL MAJOR BRANDS</p>
+      </div>
+
+      <div class="brands-marquee">
+        <div class="brands-track" id="brandsTrack">
+          <div class="brands-group">
+            <div class="brand-item">
+              <img src="assets/images/Brand%20Logo/Mahindra.jpeg" alt="" />
+              <!-- <span class="brand-name">Mahindra</span> -->
+            </div>
+            <div class="brand-item">
+              <img src="assets/images/Brand%20Logo/Audi.jpeg" alt="" />
+              <!-- <span class="brand-name">Audi</span> -->
+            </div>
+            <div class="brand-item">
+              <img src="assets/images/Brand%20Logo/Bmw.jpeg" alt="" />
+              <!-- <span class="brand-name">BMW</span> -->
+            </div>
+            <div class="brand-item">
+              <img src="assets/images/Brand%20Logo/Tata.jpeg" alt="" />
+              <!-- <span class="brand-name">Tata</span> -->
+            </div>
+            <div class="brand-item">
+              <img src="assets/images/Brand%20Logo/MG.png" alt="" />
+              <!-- <span class="brand-name">MG</span> -->
+            </div>
+            <div class="brand-item">
+              <img src="assets/images/Brand%20Logo/Hyundai.jpeg" alt="" />
+              <!-- <span class="brand-name">Hyundai</span> -->
+            </div>
+            <div class="brand-item">
+              <img src="assets/images/Brand%20Logo/Kia.jpeg" alt="" />
+              <!-- <span class="brand-name">Kia</span> -->
+            </div>
+            <div class="brand-item">
+              <img src="assets/images/Brand%20Logo/Mercedes.png" alt="" />
+              <!-- <span class="brand-name">Mercedes-Benz</span> -->
+            </div>
+            <div class="brand-item">
+              <img src="assets/images/Brand%20Logo/Volvo.png" alt="" />
+              <!-- <span class="brand-name">Volvo</span> -->
+            </div>
+            <div class="brand-item">
+              <img src="assets/images/Brand%20Logo/porsche.jpeg" alt="" />
+              <!-- <span class="brand-name">Porsche</span> -->
+            </div>
+            <div class="brand-item">
+              <img src="assets/images/Brand%20Logo/byd-logo.png" alt="" />
+              <!-- <span class="brand-name">BYD</span> -->
+            </div>
+            <div class="brand-item">
+              <img src="assets/images/Brand%20Logo/montra.png" alt="" />
+              <!-- <span class="brand-name">Montra</span> -->
+            </div>
+            <div class="brand-item">
+              <img src="assets/images/Brand%20Logo/citroen.png" alt="" />
+              <!-- <span class="brand-name">Citroen</span> -->
+            </div>
+            <!-- <div class="brand-item">
+              <img src="assets/images/Brand%20Logo/Jaguar.png" alt="" />
+              <span class="brand-name">Jaguar</span>
+            </div> -->
+          </div>
+        </div>
+      </div>
+
+      <p class="brands-disclaimer">
+        All Brands will support with our machines.
+      </p>
+    </section>
+    <!-- Parallax Band 1 -->
+    <section
+      class="parallax-band"
+      style="--band-image: url('assets/images/podimage.jpg')"
+    >
+      <div class="container">
+        <p class="parallax-band-text">Charge. Pause. Go.</p>
+        <p class="parallax-band-sub">A better stop for every journey</p>
+      </div>
+    </section>
+
+    <!-- Experience & Virtual Tour (Dark Forest Green Band) -->
+    <section class="experience-band" id="video-tour">
+      <div class="container">
+        <div class="experience-top">
+          <div>
+            <p class="eyebrow-light">TAKE A LOOK AROUND</p>
+            <h2 class="experience-heading">
+              Experience chargeMod<br />
+              &amp; Plug n Pause
+            </h2>
+          </div>
+
+          <p class="experience-subcopy">
+            More than a charging stop.<br />
+            Take a closer look at your next little escape.
+          </p>
+        </div>
+
+        <div class="tour-frame">
+          <img
+            src="assets/images/PodFront.jpeg"
+            alt="EV plugged in outside the warm wooden Plug n Pause pod"
+            class="tour-frame-img"
+          />
+
+          <button
+            type="button"
+            class="tour-play-btn"
+            id="openTourModalBtn"
+            aria-label="Play virtual tour video"
+          >
+            <span class="play-icon" aria-hidden="true">▷</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smarter Charge Feature Cards -->
+    <section class="smarter-charge" id="charging">
+      <div class="container">
+        <p class="eyebrow-dark">BUILT FOR YOUR JOURNEY</p>
+
+        <div class="smarter-top">
+          <h2 class="smarter-heading">
+            Charge smarter.<br />
+            Travel farther.<br />
+            Enjoy every stop.
+          </h2>
+
+          <p class="smarter-subcopy">
+            Less time planning your charge.<br />
+            More time enjoying the way.
+          </p>
+        </div>
+
+        <div class="charge-cards-grid">
+          <article class="charge-card">
+            <div class="charge-card-head">
+              <span class="card-icon" aria-hidden="true"></span>
+              <h3>Fast charging.<br />Less waiting.</h3>
+            </div>
+            <p>
+              Reliable, high-speed charging that gets you back to the journey sooner.
+            </p>
+          </article>
+
+          <article class="charge-card">
+  <div class="charge-card-head">
+    <span class="card-icon" aria-hidden="true"></span>
+    <h3>Charge Mod.<br />Application.</h3>
+  </div>
+  <p>
+    The smart mobile application designed to effortlessly locate and charge your electric vehicle.
+  </p>
+  <a href="https://chargemod.com/" class="card-link" target="_blank" rel="noopener noreferrer">
+    Explore App &rarr;
+  </a>
+</article>
+
+          <article class="charge-card">
+            <div class="charge-card-head">
+              <span class="card-icon" aria-hidden="true"></span>
+              <h3>Always on.<br />Always ready.</h3>
+            </div>
+            <p>
+              With 24/7 charging access, your next adventure never has to wait.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plug n Pause Lounge Section -->
+    <section class="lounge-showcase" id="pod">
+      <div class="container">
+        <p class="eyebrow-dark">PLUG N PAUSE</p>
+
+        <div class="lounge-header-row">
+          <h2 class="lounge-heading">
+            Your car recharges.<br />
+            So do you.
+          </h2>
+
+          <p class="lounge-subcopy">
+            Step inside a warm, thoughtfully designed lounge.<br />
+            A little comfort, a little quiet, all while you charge.
+          </p>
+        </div>
+
+        <div class="lounge-main-grid">
+          <!-- Left Photo Card -->
+          <div class="lounge-photo-card">
+            <img
+              src="assets/images/combineint.png"
+              alt="Warm wooden lounge with green armchair, coffee table, sofa, and bookshelves"
+              class="lounge-photo-img"
+            />
+            <span class="lounge-pill">MAKE YOURSELF AT HOME</span>
+          </div>
+
+          <!-- Right 2x2 Amenity Cards -->
+          <div class="lounge-perks-grid">
+            <article class="perk-box">
+              <span class="perk-icon" aria-hidden="true"></span>
+              <h3>On Demand.<br />24/7 Self-Service Coffee & Tea</h3>
+              <p class="perk-subtitle">Automated Coffee &amp; Tea Machine</p>
+              <p class="perk-desc">
+                Take a break with our automated self-service coffee and tea vending machine. Whether you are craving a fresh coffee (₹25), a classic tea (₹20), or a plain black tea without milk (₹20), your perfect cup is ready in seconds. Designed for effortless convenience, the machine supports instant QR code payments as well as cash. Your pause, your way.
+              </p>
+            </article>
+
+            <article class="perk-box">
+              <span class="perk-icon" aria-hidden="true"></span>
+              <h3>Chilled Drinks<br /> Quick Bites</h3>
+              <p class="perk-subtitle">Grab-and-Go Snacks Corner</p>
+              <p class="perk-desc">
+                Grab a quick refreshment while you wait. Stocked with an assortment of packaged snacks and chilled cool drinks, our refreshment corner makes it easy to satisfy your cravings and recharge on the go.
+              </p>
+            </article>
+
+            <article class="perk-box">
+              <span class="perk-icon" aria-hidden="true"></span>
+              <h3>Cozy <br />Book Lounge.</h3>
+              <p class="perk-subtitle">Cozy Reading Nook</p>
+              <p class="perk-desc">
+                Turn your charging stop into a peaceful break. Settle into our comfortable reading corner, browse a selection of books, and enjoy a few quiet pages before getting back on the road.
+              </p>
+            </article>
+
+            <article class="perk-box">
+              <span class="perk-icon" aria-hidden="true"></span>
+              <h3>Watch, Relax<br />Recharge.</h3>
+              <p class="perk-subtitle">Smart TV Entertainment Zone</p>
+              <p class="perk-desc">
+                Make the most of your charging break in our dedicated entertainment lounge. Catch up on trending shows, live matches, or music on the big screen in a relaxed, air-conditioned setting before hitting the road again.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <p class="lounge-bottom-note">Not just a place to wait. A place to be.</p>
+      </div>
+    </section>
+
+    <!-- Three Steps Section -->
+    <section class="three-steps-section" id="steps">
+      <div class="container">
+        <p class="eyebrow-dark">LESS EFFORT. MORE ENERGY.</p>
+        <h2 class="steps-main-heading">Three steps to a better stop.</h2>
+
+        <div class="steps-row">
+          <div class="step-item">
+            <div class="step-marker-line">
+              <span class="step-circle">01</span>
+              <span class="step-connector" aria-hidden="true"></span>
+            </div>
+            <h3>Plug in your EV</h3>
+            <p>
+              Find your spot, connect your vehicle, and let chargeMod take it from here.
+            </p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-marker-line">
+              <span class="step-circle">02</span>
+              <span class="step-connector" aria-hidden="true"></span>
+            </div>
+            <h3>Relax inside Plug n Pause</h3>
+            <p>
+              Grab a coffee, find your cozy corner, and make the most of your time.
+            </p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-marker-line">
+              <span class="step-circle">03</span>
+            </div>
+            <h3>Drive away fully charged</h3>
+            <p>
+              Get back on the road with a recharged EV and a refreshed you.
+            </p>
+          </div>
+        </div>
+
+        <!-- Owner's Vision Card -->
+        <div class="owner-vision-card" id="vision">
+          <div class="owner-photo-wrap">
+            <img
+              src="assets/images/Sid.jpeg"
+              alt="Founder of chargeMod and Plug n Pause"
+              class="owner-photo-img"
+            />
+          </div>
+
+          <div class="owner-vision-content">
+            <p class="eyebrow-dark">OWNER'S VISION</p>
+            <h3 class="owner-vision-heading">Why I started Plug n Pause.</h3>
+            <p class="owner-vision-text">
+            My passion for automobiles inspired me to identify the challenges EV owners face in finding reliable charging facilities. This led to the creation of Plug n Pause, a welcoming lounge that transforms charging time into a comfortable experience, supported by chargeMod, a dedicated brand providing fast and reliable EV charging solutions. Beyond business, my vision is to promote sustainable mobility, improve the EV experience, and contribute positively to the community.
+            </p>
+            <div class="owner-meta">
+              <span class="owner-name">Sidharth S Nair</span>
+              <span class="owner-role">Founder, Plug n Pause</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parallax Band 2 -->
+       <!-- Photo Gallery -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <p class="eyebrow-dark">INSIDE THE STATION</p>
+
+        <div class="gallery-top">
+          <h2 class="gallery-heading">
+            A closer look.<br />
+            Every corner, designed to calm.
+          </h2>
+          <p class="gallery-subcopy">
+            Tap any photo to view it full screen.
+          </p>
+        </div>
+
+               <div class="gallery-grid">
+          <button type="button" class="gallery-item">
+            <img src="assets/images/oonjaal.jpeg" alt="EV charging beside the Plug n Pause pod" loading="lazy" decoding="async" />
+            <span class="gallery-caption">Outdoor</span>
+          </button>
+          <button type="button" class="gallery-item">
+            <img src="assets/images/Pod.jpeg" alt="The Plug n Pause pod" loading="lazy" decoding="async" />
+            <span class="gallery-caption">The Plug n Pause pod</span>
+          </button>
+          <button type="button" class="gallery-item">
+            <img src="assets/images/Main.jpeg" alt="Lounge interior" loading="lazy" decoding="async" />
+            <span class="gallery-caption">Lounge interior</span>
+          </button>
+          <button type="button" class="gallery-item">
+            <img src="assets/images/Tv Area.jpeg" alt="EV charging bays" loading="lazy" decoding="async" />
+            <span class="gallery-caption">Smart TV zone</span>
+          </button>
+          <button type="button" class="gallery-item">
+            <img src="assets/images/Coffee.jpeg" alt="Coffee and tea corner" loading="lazy" decoding="async" />
+            <span class="gallery-caption">Coffee &amp; tea corner</span>
+          </button>
+          <button type="button" class="gallery-item">
+            <img src="assets/images/Interior read.jpeg" alt="Cozy reading nook" loading="lazy" decoding="async" />
+            <span class="gallery-caption">Reading nook</span>
+          </button>
+          <button type="button" class="gallery-item">
+            <img src="assets/images/wideview.jpeg" alt="Smart TV entertainment zone" loading="lazy" decoding="async" />
+            <span class="gallery-caption">Wide View</span>
+          </button>
+          <button type="button" class="gallery-item">
+            <img src="assets/images/snacks area.jpeg" alt="Grab-and-go snacks corner" loading="lazy" decoding="async" />
+            <span class="gallery-caption">Snacks corner</span>
+          </button>
+          <button type="button" class="gallery-item">
+            <img src="assets/images/Nightimg.jpeg" alt="The station in the evening" loading="lazy" decoding="async" />
+            <span class="gallery-caption">The station at dusk</span>
+          </button>
+          
+        </div>
+    </section>
+
+
+        <!-- Charging Rates -->
+    <!-- ⚠ SAMPLE PRICES: replace the data-count numbers AND the visible numbers with your real rates -->
+    <section class="rates-section" id="rates">
+      <div class="container">
+        <p class="eyebrow-dark">SIMPLE, CLEAR PRICING</p>
+
+        <div class="rates-top">
+          <h2 class="rates-heading">
+            Charging rates.<br />
+            No surprises.
+          </h2>
+          <p class="rates-subcopy">
+            Pay for what you use. Pick the speed that suits your stop.
+          </p>
+        </div>
+
+        <div class="rates-grid">
+          <article class="rate-card">
+            <h3 class="rate-name">Fast Charging-Day</h3>
+            <p class="rate-tagline">For a longer, relaxed pause</p>
+            <p class="rate-price">
+              <span class="rate-currency">₹</span>
+              <span class="rate-amount count-up" data-count="18">18</span>
+              <span class="rate-unit">per kWh</span>
+            </p>
+            <ul class="rate-list">
+              <li>Fast Charging</li>
+              <li>Charging prices may varies</li>
+               <li>Gst Charges Extra</li>
+              <li>Full access to the lounge</li>
+            </ul>
+            <a href="#location" class="btn-pill btn-forest">
+              <span>Find station</span>
+              <span class="arrow-icon" aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="rate-card is-featured">
+            <span class="rate-badge">Most popular</span>
+            <h3 class="rate-name">Fast Charging-Night</h3>
+            <p class="rate-tagline">Less waiting, back on the road sooner</p>
+            <p class="rate-price">
+              <span class="rate-currency">₹</span>
+              <span class="rate-amount count-up" data-count="24">24</span>
+              <span class="rate-unit">per kWh</span>
+            </p>
+            <ul class="rate-list">
+              <li>High-speed charging</li>
+              <li>Open 24 hours, every day</li>
+              <li>Charging prices may varies</li>
+              <li>Gst Charges Extra</li>
+              <li>Full access to the lounge</li>
+            </ul>
+            <a href="#location" class="btn-pill btn-lime">
+              <span>Find station</span>
+              <span class="arrow-icon" aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="rate-card">
+            <h3 class="rate-name">Plug n Pause Lounge</h3>
+            <p class="rate-tagline">Coffee, snacks, books and TV</p>
+            <p class="rate-price">
+              <span class="rate-currency">₹</span>
+              <span class="rate-amount count-up" data-count="49">49</span>
+              <span class="rate-unit">per visit</span>
+            </p>
+            <ul class="rate-list">
+              <li>Automated coffee &amp; tea machine</li>
+              <li>Grab-and-go snacks corner</li>
+              <li>Reading nook and Smart TV zone</li>
+            </ul>
+            <a href="#pod" class="btn-pill btn-forest">
+              <span>See the lounge</span>
+              <span class="arrow-icon" aria-hidden="true">→</span>
+            </a>
+          </article>
+        </div>
+
+        <p class="rates-footnote">Rates may change. Please confirm at the station.</p>
+      </div>
+    </section>
+
+    <!-- Find Your Next Pause / Location & Map Section -->
+    <section class="location-section" id="location">
+      <div class="container">
+        <div class="location-grid">
+          <!-- Left Column: Station Details -->
+          <div class="location-details">
+            <p class="eyebrow-dark">FIND YOUR NEXT PAUSE</p>
+            <h2 class="location-heading">
+              A better stop,<br />
+              just around the corner.
+            </h2>
+
+            <p class="location-lead">
+              Recharge your EV and yourself.<br />
+              Your next favorite pit stop is on its way.
+            </p>
+
+            <div class="location-info-list">
+              <div class="info-block">
+                <span class="info-label">STATION LOCATION</span>
+                <p class="info-value">Azhiyannur, Keralam (10.870235, 76.470018)</p>
+              </div>
+
+              <div class="info-block">
+                <span class="info-label">OPERATING HOURS</span>
+                <p class="info-value">EV charging · 24 hours, every day</p>
+              </div>
+
+              <div class="info-block">
+                <span class="info-label">CONTACT</span>
+                <p class="info-value">Prop: Sidharth.S.Nair</p>
+                <p class="info-value">Phone: +91 6238441291</p>
+                <p class="info-value">Email: sidharthsnair470@gmail.com</p>
+              </div>
+            </div>
+
+            <!-- Directions button: JS keeps the href in sync with the config in script.js -->
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=10.870235,76.470018"
+              class="btn-pill btn-forest location-cta"
+              data-directions
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Get directions</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <p class="location-footnote">
+              Plug n Pause hours will be listed with station details.
+            </p>
+          </div>
+
+          <!-- Right Column: Station Map Card (OpenStreetMap) -->
+          <div class="map-card" id="stationMapCard">
+            <div
+              id="osmMap"
+              class="osm-map"
+              role="region"
+              aria-label="Map showing the chargeMod x Plug n Pause station in Azhiyannur, Keralam"
+            ></div>
+
+            <span class="map-top-pill">STATION MAP · AZHIYANNUR</span>
+
+            <!-- Distance and time, filled in by script.js after "Route from me" -->
+            <div class="map-route-info" id="routeInfo" aria-live="polite" hidden></div>
+
+            <!-- Bottom Floating Bar -->
+            <div class="map-bottom-pill">
+              <button type="button" class="map-action-btn" id="locateBtn">
+                Route from me
+              </button>
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=10.870235,76.470018"
+                class="map-action-btn"
+                data-directions
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Directions ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <p class="location-bottom-tagline">
+          An easier journey starts with a better place to stop.
+        </p>
+      </div>
+    </section>
+
+    <!-- Video Tour Modal -->
+    <div class="tour-modal" id="tourModal" role="dialog" aria-modal="true" aria-labelledby="tourModalTitle">
+      <div class="tour-modal-box">
+        <div class="tour-modal-header">
+          <span id="tourModalTitle">Plug n Pause — Virtual Tour</span>
+          <button type="button" id="closeTourModalBtn" aria-label="Close video modal">✕</button>
+        </div>
+        <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+          <iframe
+            id="tourVideoPlayer"
+            src="https://www.youtube.com/embed/2E-N_kNwOEw?rel=0"
+            title="Plug n Pause — Virtual Tour"
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+        <!-- Gallery Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <button type="button" class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+      <button type="button" class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+      <figure class="lightbox-figure">
+        <img id="lightboxImg" src="" alt="" />
+        <figcaption id="lightboxCaption"></figcaption>
+      </figure>
+      <button type="button" class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next photo">›</button>
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <!-- Brand & Tagline -->
+        <div class="footer-brand">
+          <a href="#top" class="footer-logo" aria-label="chargeMod Home">
+            <img src="assets/images/logo plug n pause.png" alt="chargeMod" class="footer-logo-img" />
+          </a>
+          <p class="footer-tagline">
+            Power your journey.<br />
+            Pause for yourself.
+          </p>
+        </div>
+
+        <!-- Navigation Columns -->
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h3 class="footer-col-title">EXPLORE</h3>
+            <ul class="footer-list">
+              <li><a href="#charging">Charging</a></li>
+              <li><a href="#pod">Plug n Pause Pod</a></li>
+              <li><a href="#gallery">Gallery</a></li>
+              <li><a href="#rates">Rates</a></li>
+              <li><a href="#video-tour">Video Tour</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-col-title">CONNECT</h3>
+            <ul class="footer-list">
+              <li><a href="#location">Contact</a></li>
+              <li>
+                <a href="https://youtube.com/@plugnpause?si=0Re_t0SqYvG-_0n6" target="_blank" rel="noopener noreferrer">
+                  <span>Youtube</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Legal & Copyright Bar -->
+            <!-- Bottom Legal & Copyright Bar -->
+      <div class="footer-bottom">
+        <div class="footer-copy-group">
+          <p class="footer-copyright">© 2026 All rights reserved.</p>
+          <p class="footer-credit">
+            Designed &amp; developed by
+            <a
+              href="https://www.linkedin.com/in/alanbijuvarkey/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Alan Biju Varkey</a>
+          </p>
+        </div>
+        <div class="footer-legal-links">
+          <a href="#privacy">Privacy Policy</a>
+          <a href="#terms">Terms of Use</a>
+        </div>
+      </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
